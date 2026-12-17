@@ -2,6 +2,16 @@ export type ProductCategory = 'Todos' | 'Abrigos' | 'Half-Zip' | 'Sudaderas';
 
 export type ProductSize = 'S' | 'M' | 'L' | 'XL';
 
+export type PhotoViewMode = 'model' | 'garment';
+
+export interface ProductPhoto {
+  id: string;
+  label: string;
+  shortLabel: string;
+  src: string;
+  mode: PhotoViewMode;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -11,9 +21,7 @@ export interface Product {
   description: string;
   details: string[];
   sizes: ProductSize[];
-  image: string;
-  secondaryImage?: string;
-  imageTransform?: 'none' | 'rotate-90' | 'rotate-180';
+  photos: ProductPhoto[];
   featuredTag?: string;
 }
 
@@ -30,155 +38,207 @@ export const CATEGORIES: ProductCategory[] = ['Todos', 'Abrigos', 'Half-Zip', 'S
 
 export const CATALOG_PRODUCTS: Product[] = [
   {
-    id: 'puffer-icon2-blanco',
-    name: 'Plumífero Icon2 Capucha',
-    category: 'Abrigos',
-    color: 'Blanco Marfil',
-    subtitle: 'Acolchado térmico · Ribete bicolor en capucha',
-    description:
-      'Chaqueta acolchada de corte contemporáneo con relleno térmico ligero, bolsillo táctico con parche en la manga izquierda y detalles tricolores en el ribete interior de la capucha.',
-    details: [
-      'Cierre frontal completo con cremallera sellada',
-      'Bolsillos laterales profundos y bolsillo en manga',
-      'Acabado mate suave en tono blanco marfil',
-    ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0059_10fd781f.jpg',
-    featuredTag: 'Destacado',
-  },
-  {
-    id: 'puffer-negro-ribete',
-    name: 'Plumífero Urbano Ribete Arena',
-    category: 'Abrigos',
-    color: 'Negro Ónix',
-    subtitle: 'Acolchado alto · Cremallera contraste blanco y marrón',
-    description:
-      'Chaqueta acolchada en negro profundo con cremallera central de contraste en blanco y tono marrón tostado. Capucha envolvente y puños elásticos diseñados para el frío urbano.',
-    details: [
-      'Tejido exterior técnico resistente al viento',
-      'Ribete de cremallera en contraste blanco y ocre marrón',
-      'Corte estructurado con bolsillos laterales',
-    ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0055_8554683f.jpg',
-    imageTransform: 'rotate-90',
-  },
-  {
     id: 'bomber-piel-negra',
     name: 'Cazadora Bomber Efecto Piel',
     category: 'Abrigos',
-    color: 'Negro Mate',
+    color: 'Negro Satinado',
     subtitle: 'Acabado cuero sintético · Cuello y puños acanalados',
     description:
-      'Bomber atemporal en efecto piel negra satinada con cuello bomber clásico, puños y cintura de canalé elástico. Bolsillos frontales inclinados con cremallera metálica.',
+      'Bomber atemporal en efecto piel negra con brillo satinado sutil, cuello bomber clásico, puños y cintura de canalé elástico. Bolsillos frontales inclinados con cremallera metálica.',
     details: [
       'Exterior efecto piel flexible de tacto suave',
-      'Forro interior acolchado para mayor confort',
-      'Cremalleras metálicas en frente y bolsillos',
+      'Cremallera central y bolsillos laterales con cierre metálico',
+      'Cuello, puños y bajo elásticos de alta sujeción',
     ],
     sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0064_cf207879.jpg',
-    featuredTag: 'Edición Limitada',
-  },
-  {
-    id: 'hoodie-jsl-negra',
-    name: 'Sudadera Signature JSL',
-    category: 'Sudaderas',
-    color: 'Negro Profundo',
-    subtitle: 'Monograma JSL bordado · Algodón grueso con capucha',
-    description:
-      'La prenda insignia de la colección JSL. Sudadera con capucha confeccionada en felpa pesada negra con el monograma JSL en blanco nítido en el pecho y bolsillo canguro frontal.',
-    details: [
-      'Emblema oficial JSL en contraste blanco',
-      'Capucha doble capa con cordones negros de puntera metálica',
-      'Puños y bajo de canalé de alta recuperación',
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/file_00000000d5c881f58c6c484230cc655c_c049e68b.png',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/file_00000000e38881f5b7ffea5c998f6458_ef8a3837.png',
+        mode: 'garment',
+      },
     ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0057_d2a1e794.jpg',
-    imageTransform: 'rotate-180',
-    featuredTag: 'Insignia JSL',
-  },
-  {
-    id: 'sudadera-off-negra',
-    name: 'Sudadera Stencil OFF Negra',
-    category: 'Sudaderas',
-    color: 'Negro',
-    subtitle: 'Gráfico dorsal en brocha · Cuello redondo clásico',
-    description:
-      'Sudadera crewneck negra con tipografía minimalista frontal y estampado gráfico OFF de alto contraste en la espalda. Silueta cómoda para combinar a diario.',
-    details: [
-      'Estampado frontal discreto y dorsal de gran formato',
-      'Tejido de algodón suave con interior afelpado',
-      'Vista frontal y trasera disponibles',
-    ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0073_52e6c36d.jpg',
-    secondaryImage: '/assets/aistudio/IMG-20261215-WA0067_06c04248.jpg',
-  },
-  {
-    id: 'sudadera-off-gris',
-    name: 'Sudadera Stencil OFF Gris Piedra',
-    category: 'Sudaderas',
-    color: 'Gris Piedra',
-    subtitle: 'Gráfico dorsal en tinta negra · Cuello redondo',
-    description:
-      'Versión en tono gris piedra con tipografía OFF en negro mate tanto en el pecho como en el gráfico artístico de la espalda. Tacto cálido y caída limpia.',
-    details: [
-      'Tono gris piedra fácil de combinar con marrones y negros',
-      'Cuello redondo reforzado de canalé',
-      'Vista frontal y trasera disponibles',
-    ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0060_700b771a.jpg',
-    secondaryImage: '/assets/aistudio/IMG-20261215-WA0069_64670ce9.jpg',
-  },
-  {
-    id: 'half-zip-nice-negro',
-    name: 'Sudadera Half-Zip Nice NY Negra',
-    category: 'Half-Zip',
-    color: 'Negro',
-    subtitle: 'Cuello alto con cremallera · Bandas blancas en manga',
-    description:
-      'Jersey deportivo de media cremallera con cuello alto estructurado, bordado tipográfico Nice New York en relieve blanco y franjas laterales a lo largo de las mangas.',
-    details: [
-      'Media cremallera frontal oculta en cuello alto',
-      'Bordado frontal Nice New York de alta densidad',
-      'Bandas dobles en hombros y mangas',
-    ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0058_9b7bfff6.jpg',
-  },
-  {
-    id: 'half-zip-nice-blanco',
-    name: 'Sudadera Half-Zip Nice NY Blanca',
-    category: 'Half-Zip',
-    color: 'Blanco Puro',
-    subtitle: 'Cuello alto con cremallera · Bandas negras en manga',
-    description:
-      'Diseño limpio en blanco puro con líneas horizontales y bordado Nice New York en negro contraste. Bandas negras a lo largo de hombros y mangas para un look pulido.',
-    details: [
-      'Tejido estructurado en blanco luminoso',
-      'Bordado negro de precisión en el pecho',
-      'Cintura y puños elásticos ajustados',
-    ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0065_2787e703.jpg',
+    featuredTag: 'Destacado',
   },
   {
     id: 'half-zip-nice-arena',
     name: 'Sudadera Half-Zip Nice NY Arena',
     category: 'Half-Zip',
     color: 'Beige Arena',
-    subtitle: 'Tono tierra cálido · Detalles en negro contraste',
+    subtitle: 'Tono tierra cálido · Bandas negras y blancas en manga',
     description:
-      'Tono beige arena cálido inspirado en la paleta tierra de la marca, combinado con costuras y bordado Nice New York en negro intenso y bandas laterales en manga.',
+      'Jersey estructurado de media cremallera en tono beige arena cálido con cuello alto, bordado Nice New York en hilo negro y doble franja en hombros y mangas.',
     details: [
-      'Color beige arena ideal para conjuntos en tonos marrón',
-      'Cuello alto con media cremallera tono sobre tono',
-      'Bordado en hilo negro con textura cordón',
+      'Media cremallera frontal integrada en cuello alto',
+      'Bordado Nice New York de alta densidad en el pecho',
+      'Bandas laterales bicolores en negro y blanco',
     ],
     sizes: ['S', 'M', 'L', 'XL'],
-    image: '/assets/aistudio/IMG-20261215-WA0061_564fc0dd.jpg',
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/file_000000003b9c81f5a8c7840d6605cc6a_410fb474.png',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/file_000000006a6481f58f81c6a7f303545e_172701da.png',
+        mode: 'garment',
+      },
+    ],
     featuredTag: 'Tono Tierra',
+  },
+  {
+    id: 'half-zip-nice-negra',
+    name: 'Sudadera Half-Zip Nice NY Negra',
+    category: 'Half-Zip',
+    color: 'Negro',
+    subtitle: 'Cuello alto con cremallera · Bandas blancas en manga',
+    description:
+      'Diseño urbano en negro intenso con media cremallera en el cuello, líneas horizontales en el pecho y bordado Nice New York en blanco nítido con bandas laterales en manga.',
+    details: [
+      'Media cremallera metálica oculta en cuello alto',
+      'Bordado frontal Nice New York en contraste blanco',
+      'Bandas blancas continuas de hombro a puño',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/file_000000000d0481f5923932d7fbf8e072_096a6873.png',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/file_000000004bac81f5b8f275493bfe6d49_a6d413fc.png',
+        mode: 'garment',
+      },
+    ],
+  },
+  {
+    id: 'sudadera-off-negra',
+    name: 'Sudadera Stencil OFF Negra',
+    category: 'Sudaderas',
+    color: 'Negro Profundo',
+    subtitle: 'Frente minimalista y gráfico dorsal OFF · Algodón grueso',
+    description:
+      'Sudadera de cuello redondo en negro profundo con tipografía stencil OFF en el pecho y estampado gráfico OFF en brocha blanca de gran formato en la espalda.',
+    details: [
+      'Algodón suave de alto gramaje con interior confortable',
+      'Doble diseño: frente discreto y espalda con gráfico OFF',
+      'Cuello, puños y cintura de canalé reforzado',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-front',
+        label: 'Modelo frente',
+        shortLabel: 'Mod. frente',
+        src: '/assets/aistudio/file_0000000044e481f58cfd0a99bf0ed197_6fdae13d.png',
+        mode: 'model',
+      },
+      {
+        id: 'model-back',
+        label: 'Modelo espalda',
+        shortLabel: 'Mod. espalda',
+        src: '/assets/aistudio/file_00000000126481f599c7d580c1277207_de791830.png',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Prenda frente',
+        shortLabel: 'Pr. frente',
+        src: '/assets/aistudio/file_0000000066d481f5ab775bc8116e56f2_b9a140da.png',
+        mode: 'garment',
+      },
+      {
+        id: 'garment-back',
+        label: 'Prenda espalda',
+        shortLabel: 'Pr. espalda',
+        src: '/assets/aistudio/file_00000000c0d481f5bea73b67e96d8a1b_9cd3c1ba.png',
+        mode: 'garment',
+      },
+    ],
+    featuredTag: 'Frente y Espalda',
+  },
+  {
+    id: 'sudadera-off-blanca',
+    name: 'Sudadera Stencil OFF Blanca',
+    category: 'Sudaderas',
+    color: 'Blanco Puro',
+    subtitle: 'Frente limpio y gráfico dorsal negro · Algodón grueso',
+    description:
+      'Versión en blanco puro con tipografía stencil OFF negra al frente y estampado artístico OFF en la espalda en tinta negra de alto contraste.',
+    details: [
+      'Algodón estructurado en blanco luminoso',
+      'Frente minimalista OFF y gran gráfico dorsal negro',
+      'Cuello, puños y cintura de canalé elástico',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-back',
+        label: 'Modelo espalda',
+        shortLabel: 'Espalda',
+        src: '/assets/aistudio/file_00000000c7d081f5ae283dc7fa3ad10f_3f2ff13a.png',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Prenda frente',
+        shortLabel: 'Frente',
+        src: '/assets/aistudio/file_00000000d33481f5aa1bc040ce369966_0a64859b.png',
+        mode: 'garment',
+      },
+    ],
+    featuredTag: 'Nuevo',
+  },
+  {
+    id: 'sudadera-off-gris',
+    name: 'Sudadera Stencil OFF Gris Piedra',
+    category: 'Sudaderas',
+    color: 'Gris Jaspeado',
+    subtitle: 'Tipografía stencil negra · Cuello redondo clásico',
+    description:
+      'Sudadera crewneck en gris jaspeado suave con tipografía OFF en negro mate al centro del pecho. Tejido cálido con caída estructurada para uso diario.',
+    details: [
+      'Tono gris jaspeado fácil de combinar con tonos marrón y negro',
+      'Estampado OFF frontal en negro contraste',
+      'Puños y bajo acanalados de gran durabilidad',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/file_00000000e3c081f582e5034686a849d8_8b8acf27.png',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/file_00000000d5e481f5bced8a23ef89bbb5_17dad6db.png',
+        mode: 'garment',
+      },
+    ],
   },
 ];

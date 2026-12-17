@@ -4,12 +4,13 @@
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-cream: #FAF8F5;
-  --color-sand: #EFEAE2;
-  --color-espresso: #4A3222;
-  --color-mocha: #6F4E37;
-  --color-camel: #B39377;
-  --color-obsidian: #14110F;
+  --color-cream: #F3EAE0;
+  --color-sand: #E8DACB;
+  --color-latte: #DFCEBC;
+  --color-tan: #C9AF94;
+  --color-mocha: #7C583B;
+  --color-espresso: #593D28;
+  --color-obsidian: #1C140E;
 }
 
 @layer base {

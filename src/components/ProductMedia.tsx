@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { Shirt } from 'lucide-react';
+import { PhotoViewMode } from '../data/catalog';
 
 interface ProductMediaProps {
   src: string;
   alt: string;
-  transform?: 'none' | 'rotate-90' | 'rotate-180';
+  mode?: PhotoViewMode;
   className?: string;
 }
 
 export function ProductMedia({
   src,
   alt,
-  transform = 'none',
+  mode = 'model',
   className = '',
 }: ProductMediaProps) {
   const [failed, setFailed] = useState(false);
@@ -19,39 +20,28 @@ export function ProductMedia({
   if (failed) {
     return (
       <div
-        className={`w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#EFEAE2] to-[#E3D9CC] text-[#4A3222] p-6 text-center ${className}`}
+        className={`w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#EFE4D7] to-[#DFCEBC] text-[#593D28] p-6 text-center ${className}`}
       >
         <Shirt className="w-8 h-8 opacity-60" strokeWidth={1.5} />
-        <span className="text-xs font-medium tracking-wide text-[#4A3222]/80">{alt}</span>
-      </div>
-    );
-  }
-
-  if (transform === 'rotate-90') {
-    return (
-      <div className={`relative w-full h-full flex items-center justify-center overflow-hidden bg-[#EFEAE2] ${className}`}>
-        <img
-          src={src}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="w-[133.4%] h-[75%] max-w-none object-cover rotate-90 transition-transform duration-300 ease-out"
-        />
+        <span className="text-xs font-medium tracking-wide text-[#593D28]/80">{alt}</span>
       </div>
     );
   }
 
   return (
-    <div className={`relative w-full h-full overflow-hidden bg-[#EFEAE2] ${className}`}>
+    <div
+      className={`relative w-full h-full overflow-hidden ${
+        mode === 'garment' ? 'bg-white' : 'bg-[#F3EAE0]'
+      } ${className}`}
+    >
       <img
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
         loading="lazy"
         onError={() => setFailed(true)}
-        className={`w-full h-full object-cover object-center transition-transform duration-300 ease-out ${
-          transform === 'rotate-180' ? 'rotate-180' : ''
+        className={`w-full h-full transition-transform duration-300 ease-out ${
+          mode === 'garment' ? 'object-contain p-3' : 'object-cover object-top'
         }`}
       />
     </div>

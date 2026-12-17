@@ -2,7 +2,7 @@ const ORDER_STEPS = [
   {
     num: '01.',
     title: 'Explora el catálogo',
-    detail: 'Filtra por categoría y revisa los detalles frontales, dorsales y acabados de cada prenda.',
+    detail: 'Filtra por categoría y revisa cada prenda en modelo, frente, espalda y vista limpia.',
   },
   {
     num: '02.',
@@ -25,15 +25,18 @@ const SIZE_CHART = [
 
 export function SizeAndProcessSection() {
   return (
-    <section id="guia-tallas" className="bg-white border-t border-b border-[#E5DDD3] py-16 sm:py-20">
+    <section
+      id="guia-tallas"
+      className="bg-[#F3EAE0] border-t border-b border-[#D4C0AA] py-16 sm:py-20"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Proceso en 3 pasos */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-3">
-            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#6F4E37]">
+            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#7C583B]">
               Cómo Comprar
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#14110F] leading-tight text-balance">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#1C140E] leading-tight text-balance">
               Pedido directo, claro y sin intermediarios.
             </h2>
           </div>
@@ -42,49 +45,49 @@ export function SizeAndProcessSection() {
             {ORDER_STEPS.map((step) => (
               <div
                 key={step.num}
-                className="p-6 bg-[#FAF8F5] border border-[#E5DDD3] space-y-2.5"
+                className="p-6 bg-[#E8DACB] border border-[#CEB79D] space-y-2.5"
               >
-                <p className="font-display text-2xl font-semibold text-[#4A3222] tabular-nums">
+                <p className="font-display text-2xl font-semibold text-[#593D28] tabular-nums">
                   {step.num}
                 </p>
-                <h3 className="text-base font-semibold text-[#14110F]">{step.title}</h3>
-                <p className="text-sm text-[#4A3222]/85 leading-relaxed">{step.detail}</p>
+                <h3 className="text-base font-semibold text-[#1C140E]">{step.title}</h3>
+                <p className="text-sm text-[#3D2A1C] leading-relaxed">{step.detail}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Tabla de tallas orientativa */}
-        <div className="pt-10 border-t border-[#E5DDD3] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="pt-10 border-t border-[#D4C0AA] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-2.5">
-            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#6F4E37]">
+            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#7C583B]">
               Referencia de Medidas
             </p>
-            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#14110F]">
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C140E]">
               Guía de Tallas
             </h3>
-            <p className="text-sm text-[#4A3222]/85 leading-relaxed">
+            <p className="text-sm text-[#3D2A1C] leading-relaxed">
               Medidas aproximadas de la prenda en plano. Si dudas entre dos tallas, consúltanos por WhatsApp antes de confirmar.
             </p>
           </div>
 
-          <div className="lg:col-span-8 overflow-x-auto border border-[#E5DDD3]">
+          <div className="lg:col-span-8 overflow-x-auto border border-[#C9AF94]">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#14110F] text-white">
+                <tr className="bg-[#7C583B] text-white">
                   <th className="py-3 px-4 font-semibold">Talla</th>
                   <th className="py-3 px-4 font-semibold">Contorno de pecho</th>
                   <th className="py-3 px-4 font-semibold">Largo total</th>
                   <th className="py-3 px-4 font-semibold">Hombros</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5DDD3] bg-[#FAF8F5]">
+              <tbody className="divide-y divide-[#D4C0AA] bg-white">
                 {SIZE_CHART.map((row) => (
-                  <tr key={row.size} className="hover:bg-[#EFEAE2]/70 transition-colors">
-                    <td className="py-3 px-4 font-semibold text-[#14110F]">{row.size}</td>
-                    <td className="py-3 px-4 text-[#4A3222] tabular-nums">{row.chest}</td>
-                    <td className="py-3 px-4 text-[#4A3222] tabular-nums">{row.length}</td>
-                    <td className="py-3 px-4 text-[#4A3222] tabular-nums">{row.shoulder}</td>
+                  <tr key={row.size} className="hover:bg-[#F3EAE0] transition-colors">
+                    <td className="py-3 px-4 font-semibold text-[#1C140E]">{row.size}</td>
+                    <td className="py-3 px-4 text-[#593D28] tabular-nums">{row.chest}</td>
+                    <td className="py-3 px-4 text-[#593D28] tabular-nums">{row.length}</td>
+                    <td className="py-3 px-4 text-[#593D28] tabular-nums">{row.shoulder}</td>
                   </tr>
                 ))}
               </tbody>
