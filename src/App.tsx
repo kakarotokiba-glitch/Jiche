@@ -43,17 +43,23 @@ export default function App() {
 
   const totalOrderUnits = orderItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  const handleAddToOrder = (product: Product, size: ProductSize) => {
+  const handleAddToOrder = (
+    product: Product,
+    size: ProductSize,
+    photo = product.photos[0]
+  ) => {
     setOrderItems((prev) => {
       const existingIdx = prev.findIndex(
         (entry) => entry.product.id === product.id && entry.size === size
       );
       if (existingIdx >= 0) {
         return prev.map((entry, idx) =>
-          idx === existingIdx ? { ...entry, quantity: entry.quantity + 1 } : entry
+          idx === existingIdx
+            ? { ...entry, quantity: entry.quantity + 1, photo }
+            : entry
         );
       }
-      return [...prev, { product, size, quantity: 1 }];
+      return [...prev, { product, size, quantity: 1, photo }];
     });
     setDrawerOpen(true);
   };
@@ -205,7 +211,7 @@ export default function App() {
                   No encontramos prendas con ese filtro
                 </p>
                 <p className="text-sm text-[#593D28]">
-                  Prueba otra categoría o limpia la búsqueda para ver las 6 prendas disponibles.
+                  Prueba otra categoría o limpia la búsqueda para ver las 10 prendas disponibles.
                 </p>
                 <button
                   type="button"

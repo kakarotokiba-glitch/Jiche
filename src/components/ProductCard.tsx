@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Eye, MessageCircle, Plus } from 'lucide-react';
-import { PhotoViewMode, Product, ProductSize, buildWhatsAppUrl } from '../data/catalog';
+import {
+  PhotoViewMode,
+  Product,
+  ProductPhoto,
+  ProductSize,
+  buildWhatsAppUrl,
+  getAbsoluteAssetUrl,
+} from '../data/catalog';
 import { ProductMedia } from './ProductMedia';
 
 interface ProductCardProps {
   product: Product;
   globalViewMode: PhotoViewMode;
   onSelect: (product: Product) => void;
-  onQuickAdd: (product: Product, size: ProductSize) => void;
+  onQuickAdd: (product: Product, size: ProductSize, photo: ProductPhoto) => void;
 }
 
 export function ProductCard({
@@ -30,15 +37,16 @@ export function ProductCard({
   }, [globalViewMode, product.id]);
 
   const activePhoto = product.photos[photoIndex] ?? product.photos[0];
+  const photoFullUrl = getAbsoluteAssetUrl(activePhoto.src);
 
   const directWhatsAppUrl = buildWhatsAppUrl(
-    `Hola JSL, estoy interesado en la prenda "${product.name}" (${product.color}). ¿Podrían confirmarme tallas disponibles y precio?`
+    `Hola JSL, estoy interesado en esta prenda:\n• Prenda: ${product.name} (${product.color})\n• Vista: ${activePhoto.label}\n• Foto: ${photoFullUrl}\n\n¿Podrían confirmarme tallas disponibles y precio?`
   );
 
   return (
     <article className="group flex flex-col bg-white border border-[#D4C0AA] hover:border-[#7C583B] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      {/* Imagen principal 1:1 */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[#F3EAE0] border-b border-[#EFE4D7]">
+      {/* Imagen principal 4:5 adaptada a las fotos de estudio */}
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F3EAE0] border-b border-[#EFE4D7]">
         <button
           type="button"
           onClick={() => onSelect(product)}
@@ -138,7 +146,7 @@ export function ProductCard({
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => onQuickAdd(product, 'M')}
+              onClick={() => onQuickAdd(product, 'M', activePhoto)}
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium bg-[#1C140E] text-white hover:bg-[#7C583B] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" strokeWidth={2} />
@@ -152,7 +160,7 @@ export function ProductCard({
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium bg-[#F3EAE0] text-[#593D28] border border-[#C9AF94] hover:border-[#7C583B] hover:bg-[#7C583B] hover:text-white transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span>WhatsApp</span>
+              <span>Pedir</span>
             </a>
           </div>
 

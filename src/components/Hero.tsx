@@ -66,7 +66,7 @@ export function Hero() {
                 <p className="text-xs uppercase tracking-wider text-[#593D28] font-medium">
                   Colección
                 </p>
-                <p className="mt-1 font-semibold text-[#1C140E] tabular-nums">6 Prendas</p>
+                <p className="mt-1 font-semibold text-[#1C140E] tabular-nums">10 Prendas</p>
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wider text-[#593D28] font-medium">
@@ -89,20 +89,33 @@ export function Hero() {
           <div className="lg:col-span-6 grid grid-cols-2 gap-4 min-h-[380px] lg:min-h-[520px]">
             <div className="relative overflow-hidden bg-[#EFE4D7] border border-[#C9AF94]">
               <ProductMedia
-                src="/assets/aistudio/file_00000000d5c881f58c6c484230cc655c_c049e68b.png"
-                alt="Cazadora Bomber Efecto Piel Negra en modelo"
+                src="/assets/aistudio/IMG-20261216-WA0027_21e326d4.jpg"
+                alt="Sudadera Signature JSL Negra en modelo"
                 mode="model"
                 className="h-full"
               />
               <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#3D2A1C]/90 via-[#3D2A1C]/45 to-transparent text-white">
-                <p className="text-xs uppercase tracking-wider text-[#E8DACB]">Abrigos</p>
+                <p className="text-xs uppercase tracking-wider text-[#E8DACB]">Insignia JSL</p>
                 <p className="font-display text-lg font-semibold leading-snug">
-                  Bomber Efecto Piel
+                  Signature JSL Negra
                 </p>
               </div>
             </div>
 
             <div className="grid grid-rows-2 gap-4">
+              <div className="relative overflow-hidden bg-white border border-[#C9AF94]">
+                <ProductMedia
+                  src="/assets/aistudio/IMG-20261215-WA0096_b2600791.jpg"
+                  alt="Plumífero Icon2 Capucha Blanco en modelo"
+                  mode="model"
+                  className="h-full"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#3D2A1C]/85 via-[#3D2A1C]/35 to-transparent text-white">
+                  <p className="text-[11px] uppercase tracking-wider text-[#E8DACB]">Abrigos</p>
+                  <p className="font-display text-base font-semibold">Plumífero Icon2</p>
+                </div>
+              </div>
+
               <div className="relative overflow-hidden bg-white border border-[#C9AF94]">
                 <ProductMedia
                   src="/assets/aistudio/file_000000003b9c81f5a8c7840d6605cc6a_410fb474.png"
@@ -113,19 +126,6 @@ export function Hero() {
                 <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#3D2A1C]/85 via-[#3D2A1C]/35 to-transparent text-white">
                   <p className="text-[11px] uppercase tracking-wider text-[#E8DACB]">Tono Tierra</p>
                   <p className="font-display text-base font-semibold">Half-Zip Arena</p>
-                </div>
-              </div>
-
-              <div className="relative overflow-hidden bg-white border border-[#C9AF94]">
-                <ProductMedia
-                  src="/assets/aistudio/file_00000000c7d081f5ae283dc7fa3ad10f_3f2ff13a.png"
-                  alt="Sudadera Stencil OFF Blanca vista espalda en modelo"
-                  mode="model"
-                  className="h-full"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#3D2A1C]/85 via-[#3D2A1C]/35 to-transparent text-white">
-                  <p className="text-[11px] uppercase tracking-wider text-[#E8DACB]">Nuevo</p>
-                  <p className="font-display text-base font-semibold">Stencil OFF Blanca</p>
                 </div>
               </div>
             </div>

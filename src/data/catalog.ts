@@ -29,14 +29,123 @@ export const BRAND_LOGO_URL = '/assets/aistudio/IMG-20261128-WA2318_1__7d095969.
 export const WHATSAPP_NUMBER_DISPLAY = '+34 613 58 72 55';
 export const WHATSAPP_NUMBER_RAW = '34613587255';
 
+export function getAbsoluteAssetUrl(assetPath: string): string {
+  if (typeof window === 'undefined') return assetPath;
+  if (assetPath.startsWith('http://') || assetPath.startsWith('https://')) {
+    return assetPath;
+  }
+  const normalized = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+  return `${window.location.origin}${normalized}`;
+}
+
 export function buildWhatsAppUrl(message: string): string {
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${WHATSAPP_NUMBER_RAW}?text=${encoded}`;
 }
 
+export async function shareWithPhotos(
+  photos: { src: string; filename: string }[],
+  text: string
+): Promise<'shared' | 'unsupported' | 'cancelled'> {
+  if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+    return 'unsupported';
+  }
+
+  try {
+    const files: File[] = [];
+    for (const item of photos) {
+      const response = await fetch(item.src);
+      if (!response.ok) continue;
+      const blob = await response.blob();
+      const type = blob.type || 'image/jpeg';
+      files.push(new File([blob], item.filename, { type }));
+    }
+
+    if (
+      files.length > 0 &&
+      typeof navigator.canShare === 'function' &&
+      navigator.canShare({ files })
+    ) {
+      await navigator.share({ files, text });
+      return 'shared';
+    }
+
+    return 'unsupported';
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      return 'cancelled';
+    }
+    return 'unsupported';
+  }
+}
+
 export const CATEGORIES: ProductCategory[] = ['Todos', 'Abrigos', 'Half-Zip', 'Sudaderas'];
 
 export const CATALOG_PRODUCTS: Product[] = [
+  {
+    id: 'puffer-icon2-blanco',
+    name: 'Plumífero Icon2 Capucha',
+    category: 'Abrigos',
+    color: 'Blanco Marfil',
+    subtitle: 'Acolchado térmico · Ribete bicolor en capucha',
+    description:
+      'Chaqueta acolchada de corte contemporáneo con relleno térmico ligero, bolsillo táctico con parche en la manga izquierda y detalles tricolores en el ribete interior de la capucha.',
+    details: [
+      'Cierre frontal completo con cremallera sellada',
+      'Bolsillos laterales profundos y bolsillo con parche en manga',
+      'Acabado mate suave en tono blanco marfil',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/IMG-20261215-WA0096_b2600791.jpg',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/IMG-20261216-WA0019_69602805.jpg',
+        mode: 'garment',
+      },
+    ],
+    featuredTag: 'Nuevo',
+  },
+  {
+    id: 'puffer-negro-ribete',
+    name: 'Plumífero Urbano Ribete Arena',
+    category: 'Abrigos',
+    color: 'Negro Ónix',
+    subtitle: 'Acolchado alto · Cremallera contraste blanco y marrón',
+    description:
+      'Chaqueta acolchada en negro profundo con cremallera central de contraste en blanco y tono marrón tostado. Capucha envolvente y puños elásticos diseñados para el frío urbano.',
+    details: [
+      'Tejido exterior técnico resistente al viento',
+      'Ribete de cremallera en contraste blanco y ocre marrón',
+      'Corte estructurado con bolsillos laterales',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/IMG-20261216-WA0024_707eee95.jpg',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/IMG-20261216-WA0023_5ec1bd83.jpg',
+        mode: 'garment',
+      },
+    ],
+    featuredTag: 'Nuevo',
+  },
   {
     id: 'bomber-piel-negra',
     name: 'Cazadora Bomber Efecto Piel',
@@ -68,6 +177,70 @@ export const CATALOG_PRODUCTS: Product[] = [
       },
     ],
     featuredTag: 'Destacado',
+  },
+  {
+    id: 'hoodie-jsl-negra',
+    name: 'Sudadera Signature JSL Negra',
+    category: 'Sudaderas',
+    color: 'Negro Profundo',
+    subtitle: 'Monograma JSL blanco · Algodón grueso con capucha',
+    description:
+      'La sudadera con capucha insignia de la marca JSL. Confeccionada en felpa pesada negra con el monograma oficial JSL en blanco nítido al pecho y bolsillo canguro frontal.',
+    details: [
+      'Emblema oficial JSL en contraste blanco',
+      'Capucha doble capa con cordones de puntera metálica',
+      'Puños y bajo de canalé de alta recuperación',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/IMG-20261216-WA0027_21e326d4.jpg',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/IMG-20261216-WA0028_9b6d66ee.jpg',
+        mode: 'garment',
+      },
+    ],
+    featuredTag: 'Insignia JSL',
+  },
+  {
+    id: 'hoodie-jsl-blanca',
+    name: 'Sudadera Signature JSL Blanca',
+    category: 'Sudaderas',
+    color: 'Blanco Puro',
+    subtitle: 'Monograma JSL negro · Algodón grueso con capucha',
+    description:
+      'Edición en blanco puro con capucha estructurada y el monograma oficial JSL en negro intenso en el centro del pecho. Tacto suave con bolsillo canguro clásico.',
+    details: [
+      'Emblema oficial JSL en contraste negro',
+      'Algodón grueso luminoso con interior cálido',
+      'Capucha con cordones blancos y punteras metálicas',
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    photos: [
+      {
+        id: 'model-front',
+        label: 'En modelo',
+        shortLabel: 'Modelo',
+        src: '/assets/aistudio/IMG-20261216-WA0034_bf6ed714.jpg',
+        mode: 'model',
+      },
+      {
+        id: 'garment-front',
+        label: 'Solo prenda',
+        shortLabel: 'Prenda',
+        src: '/assets/aistudio/IMG-20261216-WA0035_b872c9d9.jpg',
+        mode: 'garment',
+      },
+    ],
+    featuredTag: 'Insignia JSL',
   },
   {
     id: 'half-zip-nice-arena',
@@ -208,7 +381,6 @@ export const CATALOG_PRODUCTS: Product[] = [
         mode: 'garment',
       },
     ],
-    featuredTag: 'Nuevo',
   },
   {
     id: 'sudadera-off-gris',

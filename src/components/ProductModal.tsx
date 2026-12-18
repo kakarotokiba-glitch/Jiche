@@ -1,23 +1,32 @@
 import { useState, useEffect } from 'react';
-import { Check, MessageCircle, Plus, X } from 'lucide-react';
-import { Product, ProductSize, buildWhatsAppUrl } from '../data/catalog';
+import { Check, MessageCircle, Plus, Share2, X } from 'lucide-react';
+import {
+  Product,
+  ProductPhoto,
+  ProductSize,
+  buildWhatsAppUrl,
+  getAbsoluteAssetUrl,
+  shareWithPhotos,
+} from '../data/catalog';
 import { ProductMedia } from './ProductMedia';
 
 interface ProductModalProps {
   product: Product | null;
   onClose: () => void;
-  onAddToOrder: (product: Product, size: ProductSize) => void;
+  onAddToOrder: (product: Product, size: ProductSize, photo: ProductPhoto) => void;
 }
 
 export function ProductModal({ product, onClose, onAddToOrder }: ProductModalProps) {
   const [selectedSize, setSelectedSize] = useState<ProductSize>('M');
   const [photoIndex, setPhotoIndex] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [shareNote, setShareNote] = useState<string | null>(null);
 
   useEffect(() => {
     setSelectedSize('M');
     setPhotoIndex(0);
     setAddedFeedback(false);
+    setShareNote(null);
   }, [product?.id]);
 
   useEffect(() => {
@@ -32,15 +41,28 @@ export function ProductModal({ product, onClose, onAddToOrder }: ProductModalPro
   if (!product) return null;
 
   const activePhoto = product.photos[photoIndex] ?? product.photos[0];
+  const photoFullUrl = getAbsoluteAssetUrl(activePhoto.src);
 
-  const whatsAppUrl = buildWhatsAppUrl(
-    `Hola JSL, quiero pedir o consultar por:\n• Prenda: ${product.name}\n• Color: ${product.color}\n• Talla: ${selectedSize}\n¿Está disponible?`
-  );
+  const orderMessage = `Hola JSL, quiero pedir esta prenda:\n• Prenda: ${product.name}\n• Color: ${product.color}\n• Talla: ${selectedSize}\n• Vista: ${activePhoto.label}\n• Foto: ${photoFullUrl}\n\n¿Está disponible?`;
+  const whatsAppUrl = buildWhatsAppUrl(orderMessage);
+
+  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   const handleAdd = () => {
-    onAddToOrder(product, selectedSize);
+    onAddToOrder(product, selectedSize, activePhoto);
     setAddedFeedback(true);
     window.setTimeout(() => setAddedFeedback(false), 1600);
+  };
+
+  const handleShareWithPhoto = async () => {
+    setShareNote(null);
+    const result = await shareWithPhotos(
+      [{ src: activePhoto.src, filename: `${product.id}-${selectedSize}.png` }],
+      orderMessage
+    );
+    if (result === 'unsupported') {
+      setShareNote('Tu navegador no permite adjuntar archivos directos; usa el botón principal que incluye el enlace de la foto.');
+    }
   };
 
   return (
@@ -66,7 +88,7 @@ export function ProductModal({ product, onClose, onAddToOrder }: ProductModalPro
 
         {/* Galería izquierda */}
         <div className="md:w-1/2 bg-[#F3EAE0] flex flex-col border-b md:border-b-0 md:border-r border-[#D4C0AA]">
-          <div className="aspect-square w-full overflow-hidden flex-1">
+          <div className="aspect-[4/5] w-full overflow-hidden flex-1">
             <ProductMedia
               src={activePhoto.src}
               alt={`${product.name} — ${activePhoto.label}`}
@@ -164,8 +186,23 @@ export function ProductModal({ product, onClose, onAddToOrder }: ProductModalPro
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium bg-[#7C583B] text-white hover:bg-[#1C140E] transition-colors"
             >
               <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
-              <span>Pedir talla {selectedSize} por WhatsApp</span>
+              <span>Pedir talla {selectedSize} por WhatsApp (con foto)</span>
             </a>
+
+            {canShare && (
+              <button
+                type="button"
+                onClick={handleShareWithPhoto}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-medium bg-[#F3EAE0] text-[#593D28] border border-[#C9AF94] hover:bg-[#E8DACB] transition-colors cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span>Enviar archivo de imagen por el móvil</span>
+              </button>
+            )}
+
+            {shareNote && (
+              <p className="text-xs text-[#593D28] leading-snug">{shareNote}</p>
+            )}
 
             <button
               type="button"
